@@ -1,0 +1,290 @@
+{% extends 'layouts/base_background.html' %}
+{% load static %}
+
+{% block title %} UW Pathway {% endblock title %}
+
+{% block body %} class="index-page bg-gray-200" {% endblock body %}
+
+{% block content %}
+
+
+  <!-- -------- START HEADER 1 w/ text and image on right ------- -->
+<header>
+  <div class="page-header min-vh-100" style="background-image: url(&#39;https://micefa.org/wp-content/uploads/2011/10/campus-aerial-west-side-1024x682.jpg&#39;);" loading="lazy">
+    <span class="mask bg-gradient-dark opacity-5"></span>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 col-md-7 d-flex justify-content-center flex-column">
+          <h1 class="text-white mb-4">UW Pathways</h1>
+          <p class="text-white opacity-8 lead pe-5 me-5">UW Pathways is a course recommendation tool for University of Waterloo Students and Professional Development students</p>
+</p>
+          <div class="buttons">
+
+
+
+  {% if request.user.is_authenticated %}
+                           <a type="button" class="btn btn-white mt-4" href="{% url 'userProfile' %}"><span class="glyphicon glyphicon-download"></span>Customize your Profile</a>
+
+            <a type="button" class="btn btn-white mt-4" href="{% url 'predictionForm' %}"><span class="glyphicon glyphicon-download"></span>Get Recommendation</a>
+
+
+            {% else %}
+            <a type="button" class="btn btn-white mt-4" href="{% url 'register' %}"><span class="glyphicon glyphicon-download"></span>Start your Profile</a>
+          <button type="button" onClick="document.getElementById('explore-programs').scrollIntoView();" class="btn text-white shadow-none mt-4">Read more</button>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+  <section class="py-3">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6">
+            <h3 id="explore-programs" class="mb-5">Explore Programs by Faculty</h3>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+        <div class="row">
+          <div class="col-lg-3 col-sm-6">
+            <div class="card card-plain">
+              <div class="card-header p-0 position-relative">
+                <a class="d-block blur-shadow-image">
+                  <img src='https://uwaterloo.ca/future-students/sites/default/files/uploads/images/arts-curiosite700x475_1.jpg' alt="img-blur-shadow" class="img-fluid shadow border-radius-lg" loading="lazy">
+                </a>
+              </div>
+              <div class="card-body px-0">
+                <h5>
+
+                  <a href="https://uwaterloo.ca/future-students/arts" class="text-dark font-weight-bold"> Faculty of Arts</a>
+                </h5>
+                <p>
+                  Develop human-centred skills at Waterloo. Find out how to persuade and communicate, and harness your imagination and empathy to become a good leader.
+                </p>
+                <a href="https://uwaterloo.ca/future-students/arts" class="text-info text-sm icon-move-right">Read More
+                  <i class="fas fa-arrow-right text-xs ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="card card-plain">
+              <div class="card-header p-0 position-relative">
+                <a class="d-block blur-shadow-image">
+                  <img src="https://uwaterloo.ca/future-students/sites/default/files/uploads/images/fun_eng_700x475.jpg" alt="img-blur-shadow" class="img-fluid shadow border-radius-lg" loading="lazy">
+                </a>
+              </div>
+              <div class="card-body px-0">
+                <h5>
+                  <a href="https://uwaterloo.ca/future-students/engineering" class="text-dark font-weight-bold">Faculty of Engineering</a>
+                </h5>
+                <p>
+                  Join the faculty with a hand in every aspect of modern life. You could design sustainable buildings, improve transit systems, reorganize corporate ladders, or build robots that save lives – all before graduation.
+                </p>
+                <a href="https://uwaterloo.ca/future-students/engineering" class="text-info text-sm icon-move-right">Read More
+                  <i class="fas fa-arrow-right text-xs ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="card card-plain">
+              <div class="card-header p-0 position-relative">
+                <a class="d-block blur-shadow-image">
+                  <img src="https://uwaterloo.ca/environment/sites/default/files/styles/uw_is_ig_medium/public/uploads/images/biowall1_0.jpg?itok=mS5BYf_P" alt="img-blur-shadow" class="img-fluid shadow border-radius-lg" loading="lazy">
+                </a>
+              </div>
+              <div class="card-body px-0">
+                <h5>
+                  <a href="https://uwaterloo.ca/environment/future-students" class="text-dark font-weight-bold">Faculty of Environment</a>
+                </h5>
+                <p>
+                    In Environment, we don’t just sit in classrooms waiting for the world to change. You’ll gain hands-on experience before graduation, and job-ready skills you can use no matter where your journey takes you. 
+                </p>
+                <a href="https://uwaterloo.ca/environment/future-students" class="text-info text-sm icon-move-right">Read More
+                  <i class="fas fa-arrow-right text-xs ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-12 col-12">
+            <div class="card card-blog card-background cursor-pointer">
+              <div class="full-background" style="background-image: url('{% static 'img/examples/blog2.jpg' %}')" loading="lazy"></div>
+              <div class="card-body">
+                <div class="content-left text-start my-auto py-4">
+                  <h2 class="card-title text-white">Programs by theme</h2>
+                  <p class="card-description text-white">Rather than worrying about switching offices every couple years, you stay in the same place.</p>
+                  <a href="https://uwaterloo.ca/future-students/programs/themes" class="text-white text-sm icon-move-right">Read More
+
+                    <i class="fas fa-arrow-right text-xs ms-1"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+           <div class="row">
+          <div class="col-lg-3 col-sm-6">
+            <div class="card card-plain">
+              <div class="card-header p-0 position-relative">
+                <a class="d-block blur-shadow-image">
+                  <img src="https://uwaterloo.ca/future-students/sites/default/files/uploads/images/high-school-best-way-prepare-first-banner700x4751.jpg" alt="img-blur-shadow" class="img-fluid shadow border-radius-lg" loading="lazy">
+                </a>
+              </div>
+              <div class="card-body px-0">
+                <h5>
+                  <a href="https://uwaterloo.ca/future-students/mathematics" class="text-dark font-weight-bold"> Faculty of Mathematics</a>
+                </h5>
+                <p>
+                  Learn about the past, present, and future of mathematics as you take courses in business, computer science, advanced algebra, algorithms, optimization, artificial intelligence, and more.
+                </p>
+                <a href="https://uwaterloo.ca/future-students/mathematics" class="text-info text-sm icon-move-right">Read More
+                  <i class="fas fa-arrow-right text-xs ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="card card-plain">
+              <div class="card-header p-0 position-relative">
+                <a class="d-block blur-shadow-image">
+                  <img src="https://uwaterloo.ca/future-students/sites/default/files/uploads/images/science-labs-700x475-1.jpg" alt="img-blur-shadow" class="img-fluid shadow border-radius-lg" loading="lazy">
+                </a>
+              </div>
+              <div class="card-body px-0">
+                <h5>
+                  <a href="https://uwaterloo.ca/future-students/science" class="text-dark font-weight-bold">Faculty of Science</a>
+                </h5>
+                <p>
+                    Whether you focus on one or many disciplines within science, you’ll be equipped with the skills and knowledge you need to succeed here and in the future.
+                </p>
+                <a href="https://uwaterloo.ca/future-students/science" class="text-info text-sm icon-move-right">Read More
+                  <i class="fas fa-arrow-right text-xs ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+ <div class="col-lg-3 col-sm-6">
+            <div class="card card-plain">
+              <div class="card-header p-0 position-relative">
+                <a class="d-block blur-shadow-image">
+                  <img src="https://uwaterloo.ca/health/sites/default/files/uploads/images/careers-sphs-800x533.jpg" alt="img-blur-shadow" class="img-fluid shadow border-radius-lg" loading="lazy">
+                </a>
+              </div>
+              <div class="card-body px-0">
+                <h5>
+                  <a href="https://uwaterloo.ca/health/" class="text-dark font-weight-bold">Faculty of Health</a>
+                </h5>
+                <p>
+                  The Faculty of Health is a leader in the development of strategies that prevent disease and injury, protect and promote healthy living, optimize physical ability, and improve well-being across the life course.
+                </p>
+                <a href="https://uwaterloo.ca/health/" class="text-info text-sm icon-move-right">Read More
+                  <i class="fas fa-arrow-right text-xs ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- -------- END HEADER 1 w/ text and image on right ------- -->
+
+  <!--
+<header class="header-2">
+  <div class="page-header min-vh-75 relative" style="background-image: url('{% static 'img/bg2.jpg' %}')">
+    <span class="mask bg-gradient-primary opacity-4"></span>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7 text-center mx-auto">
+          <h1 class="text-white pt-3 mt-n5">UW Pathway</h1>
+          <p class="lead text-white mt-3">
+            Welcome
+            <br/>
+             UW Pathways is a course recommendation tool for University of Waterloo Students and Professional Development students</p>
+                {% if user.is_authenticated %}
+                    <a type="button" class="btn btn-lg btn-primary" href="{% url 'predictionForm' %}"><span class="glyphicon glyphicon-download"></span>Get Recommendation</a>
+
+                {% else %}
+                <a type="button" class="btn btn-lg btn-primary" href="{% url 'login' %}"><span class="glyphicon glyphicon-flash"></span> Already Have a UW Pathway account</a>
+                <a type="button" class="btn btn-lg btn-primary" href="{% url 'register' %}"><span class="glyphicon glyphicon-download"></span>Create an Account</a>
+                {% endif %}
+
+        </div>
+      </div>
+    </div>
+  </div>
+</header>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+{% endblock content %}
+
+{% block javascripts %}
+
+<!--  Plugin for TypedJS, full documentation here: https://github.com/inorganik/CountUp.js -->
+<script src="{% static 'js/plugins/countup.min.js' %}"></script>
+<script src="{% static 'js/plugins/choices.min.js' %}"></script>
+<script src="{% static 'js/plugins/prism.min.js' %}"></script>
+<script src="{% static 'js/plugins/highlight.min.js' %}"></script>
+<!--  Plugin for Parallax, full documentation here: https://github.com/dixonandmoe/rellax -->
+<script src="{% static 'js/plugins/rellax.min.js' %}"></script>
+<!--  Plugin for TiltJS, full documentation here: https://gijsroge.github.io/tilt.js/ -->
+<script src="{% static 'js/plugins/tilt.min.js' %}"></script>
+<!--  Plugin for Selectpicker - ChoicesJS, full documentation here: https://github.com/jshjohnson/Choices -->
+<script src="{% static 'js/plugins/choices.min.js' %}"></script>
+
+
+<script type="text/javascript">
+
+  if (document.getElementById('state1')) {
+    const countUp = new CountUp('state1', document.getElementById("state1").getAttribute("countTo"));
+    if (!countUp.error) {
+      countUp.start();
+    } else {
+      console.error(countUp.error);
+    }
+  }
+  if (document.getElementById('state2')) {
+    const countUp1 = new CountUp('state2', document.getElementById("state2").getAttribute("countTo"));
+    if (!countUp1.error) {
+      countUp1.start();
+    } else {
+      console.error(countUp1.error);
+    }
+  }
+  if (document.getElementById('state3')) {
+    const countUp2 = new CountUp('state3', document.getElementById("state3").getAttribute("countTo"));
+    if (!countUp2.error) {
+      countUp2.start();
+    } else {
+      console.error(countUp2.error);
+    };
+  }
+</script>
+
+{% endblock javascripts %}

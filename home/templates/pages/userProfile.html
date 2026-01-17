@@ -1,0 +1,317 @@
+{% extends 'layouts/base_background.html' %}
+{% load static %}
+
+{% block title %} UW Pathway - Profile {% endblock title %}
+
+{% block body %} class="index-page bg-gray-200" {% endblock body %}
+
+{% block content %}
+
+<section class="py-5 mt-5">
+
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h2 class="text-dark">Your Profile</h2>
+                <p class="lead">Manage your profile and courses</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column - Profile Information -->
+            <div class="col-lg-5">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-dark text-center py-3">
+                        <h4 class="text-white mb-0">
+                            <i class="fas fa-user-circle me-2"></i>Profile Information
+                        </h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span class="text-sm font-weight-bold">Username:</span>
+                                <span class="badge bg-dark">{{ user.username }}</span>
+                            </li>
+                            {% if user.FirstName %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span class="text-sm font-weight-bold">First Name:</span>
+                                <span>{{ user.FirstName }}</span>
+                            </li>
+                            {% endif %}
+                            {% if user.LastName %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span class="text-sm font-weight-bold">Last Name:</span>
+                                <span>{{ user.LastName }}</span>
+                            </li>
+                            {% endif %}
+                            {% if user.eMail %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span class="text-sm font-weight-bold">Email:</span>
+                                <span>{{ user.eMail }}</span>
+                            </li>
+                            {% endif %}
+                            {% if user.profile.grade %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span class="text-sm font-weight-bold">Student Type:</span>
+                                <span>{{ user.profile.grade }}</span>
+                            </li>
+                            {% endif %}
+                            {% if user.profile.program %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span class="text-sm font-weight-bold">Program:</span>
+                                <span>{{ user.profile.program }}</span>
+                            </li>
+                            {% endif %}
+                            {% if user.profile.level and user.profile.grade != "Professional" %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span class="text-sm font-weight-bold">Year of Study:</span>
+                                <span>{{ user.profile.level }}</span>
+                            </li>
+                            {% endif %}
+                            {% if user.profile.major and user.profile.grade != "Professional" %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                {% if user.profile.grade == "Grad Student" %}
+                                    <span class="text-sm font-weight-bold">Specialization:</span>
+                                {% else %}
+                                    <span class="text-sm font-weight-bold">Major:</span>
+                                {% endif %}
+                                <span>{{ user.profile.major }}</span>
+                            </li>
+                            {% endif %}
+                            {% if user.profile.minor and user.profile.grade != "Professional" %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                {% if user.profile.grade == "Grad Student" %}
+                                    <span class="text-sm font-weight-bold">Career Path:</span>
+                                {% else %}
+                                    <span class="text-sm font-weight-bold">Minor:</span>
+                                {% endif %}
+                                <span>{{ user.profile.minor }}</span>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    <div class="card-footer text-center py-3">
+                        <a href="{% url 'questionnaireStart' %}" class="btn btn-sm btn-dark mb-2 w-100">
+                            <i class="fas fa-edit me-2"></i>Update Profile
+                        </a>
+                        <a href="{% url 'predictionForm' %}" class="btn btn-dark w-100">
+                            <i class="fas fa-lightbulb me-2"></i>Get Recommendations
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Courses -->
+            <div class="col-lg-7">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-dark text-center py-3">
+                        <h4 class="text-white mb-0">
+                            <i class="fas fa-book me-2"></i>My Courses
+                        </h4>
+                    </div>
+                    <div class="card-body">
+
+                        <!-- Add Course Form -->
+                        <div class="mb-4 p-3 bg-light border-radius-lg">
+                            <h6 class="mb-3"><i class="fas fa-plus-circle text-dark me-2"></i>Add New Course</h6>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <input type="text" id="new-course-name" class="form-control" placeholder="e.g., CS135">
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-dark w-100" id="add-course-btn">
+                                        <i class="fas fa-plus me-1"></i>Add
+                                    </button>
+
+
+                                </div>
+                            </div>
+                            <div class="alert alert-success mt-3" id="add-success" style="display:none;">
+                                <i class="fas fa-check-circle me-2"></i><span id="success-message"></span>
+                            </div>
+                            <div class="alert alert-danger mt-3" id="add-error" style="display:none;">
+                                <i class="fas fa-exclamation-circle me-2"></i><span id="error-message"></span>
+                            </div>
+                        </div>
+
+                        <!-- Courses List -->
+                        <h6 class="mb-3"><i class="fas fa-list text-dark me-2"></i>Your Completed Courses</h6>
+                        <div class="table-responsive">
+                            <table class="table align-items-center">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th class="text-uppercase text-secondary text-xs font-weight-bolder ps-3" style="width: 80px;">ID</th>
+                                        <th class="text-uppercase text-secondary text-xs font-weight-bolder ps-3">Course Name</th>
+                                        <th class="text-center" style="width: 120px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="courses-list">
+                                    {% if data %}
+                                        {% for value in data %}
+                                        <tr data-course-id="{{ value.id }}">
+                                            <td class="ps-3">
+                                                <span class="text-sm font-weight-bold">{{ forloop.counter }}</span>
+                                            </td>
+                                            <td class="ps-3">
+                                                <span class="text-sm course-name">{{ value.name }}</span>
+                                            </td>
+
+                                            <td class="text-center">
+                                                <button class="btn btn-danger btn-delete-course" data-id="{{ value.id }}">
+                                                    <i class="fas fa-trash me-2"></i>Delete
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr id="no-courses-row">
+                                            <td colspan="3" class="text-center text-muted">
+                                                <i class="fas fa-inbox fa-2x mb-2"></i>
+                                                <p>No courses added yet. Add your first course above!</p>
+                                            </td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                                 </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block javascripts %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+
+$(document).ready(function(){
+
+  // Add Course
+  $("#add-course-btn").click(function(e){
+    e.preventDefault();
+
+    var courseName = $("#new-course-name").val().trim();
+    if(courseName === ""){
+      $("#error-message").text("Please enter a course name");
+      $("#add-error").show();
+      $("#add-success").hide();
+      return;
+    }
+
+    $("#add-course-btn").prop("disabled", true)
+      .html('<i class="fas fa-spinner fa-spin me-1"></i>Adding...');
+
+    $.ajax({
+      url: "{% url 'insert' %}",
+      type: "POST",
+      headers: { "X-CSRFToken": "{{ csrf_token }}" },
+      data: { name: courseName },   // <-- send a simple field
+      success: function(response){
+        if(response.error === false){
+          $("#success-message").text("Course added successfully!");
+          $("#add-success").show();
+          $("#add-error").hide();
+          $("#new-course-name").val("");
+          location.reload();
+        } else {
+          $("#error-message").text(response.errorMessage || "Could not add course.");
+          $("#add-error").show();
+          $("#add-success").hide();
+        }
+      },
+      error: function(){
+        $("#error-message").text("Something went wrong!");
+        $("#add-error").show();
+        $("#add-success").hide();
+      },
+      complete: function(){
+        $("#add-course-btn").prop("disabled", false)
+          .html('<i class="fas fa-plus me-1"></i>Add');
+      }
+    });
+  });
+
+ // Delete Course (complete, robust version)
+$(document).on("click", ".btn-delete-course", function (e) {
+  e.preventDefault();
+
+  if (!confirm("Are you sure you want to delete this course?")) return;
+
+  const btn = $(this);
+  const courseId = btn.data("id");
+  const row = btn.closest("tr");
+
+  if (!courseId) {
+    alert("Missing course id on the delete button (data-id).");
+    return;
+  }
+
+  // Optional: more reliable CSRF (works even if template token isn't rendered as expected)
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === name + "=") {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+  const csrftoken = getCookie("csrftoken") || "{{ csrf_token }}";
+
+  btn.prop("disabled", true).html('<i class="fas fa-spinner fa-spin me-1"></i>');
+
+  $.ajax({
+    url: "{% url 'delete_details' %}",
+    type: "POST",
+    headers: { "X-CSRFToken": csrftoken },
+    data: { id: courseId },
+    dataType: "json",
+    success: function (response) {
+      if (response && response.error === false) {
+        row.remove();
+
+        // If table is now empty, show placeholder row
+        if ($("#courses-list tr").length === 0) {
+          $("#courses-list").append(`
+            <tr id="no-courses-row">
+              <td colspan="3" class="text-center text-muted">
+                <i class="fas fa-inbox fa-2x mb-2"></i>
+                <p>No courses added yet. Add your first course above!</p>
+              </td>
+            </tr>
+          `);
+        }
+      } else {
+        const msg = (response && response.errorMessage) ? response.errorMessage : "Could not delete course.";
+        alert(msg);
+        btn.prop("disabled", false).html('<i class="fas fa-trash me-2"></i>Delete');
+      }
+    },
+    error: function (xhr) {
+      // Helpful debugging info (check DevTools Console/Network)
+      console.log("Delete failed:", xhr.status, xhr.responseText);
+      alert("Delete failed. Check Console/Network for details.");
+      btn.prop("disabled", false).html('<i class="fas fa-trash me-2"></i>Delete');
+    }
+  });
+});
+});
+
+
+</script>
+
+{% endblock javascripts %}
+
+

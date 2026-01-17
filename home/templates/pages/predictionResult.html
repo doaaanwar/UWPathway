@@ -1,0 +1,179 @@
+{% extends 'layouts/base_background.html' %}
+{% load static %}
+
+{% block title %} UW Pathway - Your Recommendations {% endblock title %}
+
+{% block body %} class="index-page bg-gray-200" {% endblock body %}
+
+{% block content %}
+
+<section class="py-5 mt-5">
+    <div class="container mt-4">
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h2 class="text-dark">Hello {{ user.username }}! 👋</h2>
+                <p class="lead">Here are your personalized course recommendations</p>
+            </div>
+        </div>
+
+        <!-- Two-Panel Layout -->
+        <div class="row g-4">
+            <!-- Left Panel - Current Recommendation System -->
+            <div class="col-lg-6">
+                <div class="card shadow-lg h-100">
+                    <div class="card-header bg-dark text-center py-3">
+                        <h4 class="text-white mb-0">
+                            <i class="fas fa-brain me-2"></i>Recommendation A
+                        </h4>
+                        <p class="text-white mb-0 mt-1 opacity-8 small">Based on course interestingness</p>
+                    </div>
+                    
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table align-items-center mb-0">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th class="text-uppercase text-secondary text-xs font-weight-bolder ps-3">Course</th>
+
+
+                                        <th class="text-uppercase text-secondary text-xs font-weight-bolder text-center">Interest Score</th>
+                                        <th class="text-uppercase text-secondary text-xs font-weight-bolder ps-3">Next Scheduled</th>
+                                       
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in predictions.itertuples %}
+                                    {% if forloop.counter <= 10 %}
+                                    <tr>
+                                        <td class="ps-3">
+                                            <span class="badge badge-sm bg-dark">{{ row.Subject }}</span>
+                                        </td>
+
+                                        <td class="align-middle text-center">
+                                            <div class="d-flex align-items-center justify-content-center">
+                                                <span class="me-2 text-sm">{{ row.Interesting }}</span>
+                                                <div class="progress" style="width: 60px; height: 6px;">
+                                                    <div class="progress-bar bg-dark" role="progressbar" 
+                                                         style="width: {{ row.Interesting }}%" 
+                                                         aria-valuenow="{{ row.Interesting }}" 
+                                                         aria-valuemin="0" 
+                                                         aria-valuemax="100">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                         <td class="ps-3">
+                                            <span class="badge badge-sm bg-dark">{{ row.Scheduled }}</span>
+                                        </td>
+
+                                    </tr>
+                                    {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer bg-light text-center py-3">
+                        <small class="text-muted">
+                            <i class="fas fa-lightbulb me-1"></i>
+                            Based on courses you've taken: 
+                            {% for value in data %}
+                                <span class="badge bg-secondary me-1">{{ value.name }}</span>
+                            {% endfor %}
+                        </small>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Right Panel - Second Recommendation System (Placeholder) -->
+            <div class="col-lg-6">
+                <div class="card shadow-lg h-100">
+                    <div class="card-header bg-dark text-center py-3">
+                        <h4 class="text-white mb-0">
+                            <i class="fas fa-robot me-2"></i>Recommendation B
+                        </h4>
+                        <p class="text-white mb-0 mt-1 opacity-8 small">Based on course similarity</p>
+                    </div>
+                    
+
+
+                  <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table align-items-center mb-0">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th class="text-uppercase text-secondary text-xs font-weight-bolder ps-3">Course</th>
+
+
+                                        <th class="text-uppercase text-secondary text-xs font-weight-bolder text-center">Similarity</th>
+                                        <th class="text-uppercase text-secondary text-xs font-weight-bolder ps-3">Next Scheduled</th>
+                                        <th class="text-uppercase text-secondary text-xs font-weight-bolder ps-3">Similarity With</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in predictionsBySimilarity.itertuples %}
+                                    {% if forloop.counter <= 10 %}
+                                    <tr>
+                                        <td class="ps-3">
+                                            <span class="badge badge-sm bg-dark">{{ row.Subject }}</span>
+                                        </td>
+
+                                        <td class="align-middle text-center">
+                                            <div class="d-flex align-items-center justify-content-center">
+                                                <span class="me-2 text-sm">{{ row.similarity_pct|floatformat:1 }}%</span>
+                                                <div class="progress" style="width: 60px; height: 6px;">
+                                                    <div class="progress-bar bg-dark" role="progressbar"
+
+                                                         style="width: {{ row.similarity_pct  }}%;"
+                                                         aria-valuenow="{{ row.similarity_pct }}"
+                                                         aria-valuemin="0"
+                                                         aria-valuemax="100">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                         <td class="ps-3">
+                                            <span class="badge badge-sm bg-dark">{{ row.Year }}</span>
+                                        </td>
+                                         <td class="ps-3">
+                                            <span class="badge badge-sm bg-dark">{{ row.Similaritywith }}</span>
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                      <div class="card-footer bg-light text-center py-3">
+                        <small class="text-muted">
+                            <i class="fas fa-lightbulb me-1"></i>
+                            Based on courses you've taken:
+                            {% for value in data %}
+                                <span class="badge bg-secondary me-1">{{ value.name }}</span>
+                            {% endfor %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+
+        <!-- Action Buttons -->
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <a href="{% url 'predictionForm' %}" class="btn btn-outline-dark btn-lg me-2">
+                    <i class="fas fa-redo me-2"></i>Get New Recommendations
+                </a>
+                <a href="{% url 'userProfile' %}" class="btn btn-dark btn-lg">
+                    <i class="fas fa-user me-2"></i>View Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

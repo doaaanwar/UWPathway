@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="jumbotron text-center">
+  <div class="container">
+    <a href="/" class="lang-logo">
+      <img src="{% static 'uwlogo.png'%}">
+    </a>
+    <h1>Welcome To UW Pathway!</h1>
+        <p>UW Pathways is a course recommendation tool for University of Waterloo Students and Professional Development students</p>
+    {% if user.is_authenticated %}
+        <a type="button" class="btn btn-lg btn-primary" href="{% url 'predictionForm' %}"><span class="glyphicon glyphicon-download"></span>Get Recommendation</a>
+
+    {% else %}
+    <a type="button" class="btn btn-lg btn-primary" href="{% url 'login' %}"><span class="glyphicon glyphicon-flash"></span> Already Have a UW Pathway account</a>
+    <a type="button" class="btn btn-lg btn-primary" href="{% url 'register' %}"><span class="glyphicon glyphicon-download"></span>Create an Account</a>
+    {% endif %}
+
+  </div>
+</div>
+<div class="container">
+
+</div>
+{% endblock %}

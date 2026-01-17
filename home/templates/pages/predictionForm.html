@@ -1,0 +1,67 @@
+{% extends 'layouts/base_background.html' %}
+{% load static %}
+
+{% block title %} Material Kit 2 by Creative Tim {% endblock title %}
+
+{% block body %} class="contact-us" {% endblock body %}
+
+{% block content %}
+
+
+<section>
+ <div class="page-header min-vh-100">
+      <div class="container">
+    <div class="row">
+      <div class="col-lg-7 mx-auto d-flex justify-content-center flex-column">
+        <h3 class="text-center">Recommendation Form</h3>
+        <form role="form" id="contact-form" method="post"   action="{% url 'getPredictions' %}">
+            {% csrf_token %}
+          <div class="card-body">
+            <div class="row">
+                 <div class="mb-4">
+                     Welcome {{user.username}}, please enter your information below
+
+</div>
+              <div class="col-md-6">
+                <div class="input-group input-group-dynamic mb-4">
+                  <label for="your_level" class="form-label">Your Study Year</label>
+                    <input class="form-control" id="your_level"  name="your_level" value="{{user.year}}"  required>
+
+
+                </div>
+              </div>
+              <div class="col-md-6 ps-2">
+                <div class="input-group input-group-dynamic">
+                  <label  for="your_programs" class="form-label">Your Program</label>
+
+
+                      <input class="form-control" id="your_programs" type="text" name="your_programs" value="{{user.programs}}" required>
+
+                </div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="input-group input-group-dynamic">
+                <label for="your_courses"   class="form-label">Your Courses</label>
+                  <input class="form-control" id="your_courses"  type="textarea" name="your_courses" value="{{user.courses}}" required>
+
+              </div>
+            </div>
+
+            <div class="row">
+
+              <div class="col-md-12">
+                <button type="submit" class="btn bg-gradient-dark w-100">Get Recommendation</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+
+
